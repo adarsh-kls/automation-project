@@ -79,7 +79,7 @@ router.patch(
       const updated = await User.findOneAndUpdate(
         { _id: req.params.ownerId, role: 'recruiter' },
         { $set: updates },
-        { new: true, runValidators: true }
+        { returnDocument: 'after', runValidators: true }
       );
 
       if (!updated) {

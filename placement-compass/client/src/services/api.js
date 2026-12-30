@@ -48,7 +48,12 @@ api.interceptors.response.use(
 
     const shouldSkipRefresh = AUTH_BYPASS_PATHS.some((path) => url.includes(path));
 
-    if (status === 401 && !originalRequest._retry && !shouldSkipRefresh) {
+    if (
+      status === 401 &&
+      !originalRequest._retry &&
+      !shouldSkipRefresh &&
+      getCookieValue('pc_csrf_token')
+    ) {
       originalRequest._retry = true;
 
       try {

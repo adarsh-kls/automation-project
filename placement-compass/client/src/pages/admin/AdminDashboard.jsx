@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
 
@@ -22,12 +23,22 @@ function AdminDashboard() {
   return (
     <div className="space-y-6">
       <section className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900">
-          Placement Officer Dashboard
-        </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Signed in as <span className="font-semibold">{user?.name}</span> ({user?.email})
-        </p>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-900">
+              Placement Officer Dashboard
+            </h1>
+            <p className="mt-1 text-sm text-slate-600">
+              Signed in as <span className="font-semibold">{user?.name}</span> ({user?.email})
+            </p>
+          </div>
+          <Link
+            to="/admin/students"
+            className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 self-start sm:self-auto"
+          >
+            Manage Students
+          </Link>
+        </div>
 
         {error && (
           <div role="alert" className="mt-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">

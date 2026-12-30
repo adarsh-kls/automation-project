@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
 
@@ -48,6 +49,46 @@ function StudentDashboard() {
         <p className="mt-1 text-sm text-slate-600">
           Role: <span className="font-semibold capitalize">{user?.role}</span> &bull; Email: {user?.email}
         </p>
+
+        {dashboard && (
+          <div className="mt-5 p-4 rounded-lg border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <p className="text-sm font-medium text-slate-800">
+                Placement Profile:{' '}
+                <span
+                  className={
+                    dashboard.profileCompleted
+                      ? 'text-emerald-700 font-semibold'
+                      : 'text-amber-700 font-semibold'
+                  }
+                >
+                  {!dashboard.hasProfile
+                    ? 'Not Created'
+                    : dashboard.profileCompleted
+                    ? 'Complete'
+                    : 'Incomplete'}
+                </span>
+              </p>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Semester records saved: {dashboard.academicRecordCount ?? 0}
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Link
+                to="/student/profile"
+                className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700"
+              >
+                {dashboard.hasProfile ? 'View Profile' : 'Create Profile'}
+              </Link>
+              <Link
+                to="/student/academic-records"
+                className="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-white"
+              >
+                Academic Records
+              </Link>
+            </div>
+          </div>
+        )}
 
         {dashboard?.summary && (
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
